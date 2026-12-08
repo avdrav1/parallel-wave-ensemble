@@ -189,7 +189,11 @@ for (const [name, slot] of Object.entries(SLOTS)) {
   photos[name] = processPhoto(name, slot);
   for (const f of photos[name].files) copyFileSync(f.cached, join(DIST, 'assets', 'img', 'photos', f.out));
 }
-copyFileSync(socialPreview(SLOTS.about), join(DIST, 'assets', 'img', 'social-preview.jpg'));
+// The name carries the image's hash: apps that show link previews keep the old
+// picture for as long as its address stays the same.
+const socialCached = socialPreview(SLOTS.about);
+const socialName = `social-preview-${createHash('sha256').update(readFileSync(socialCached)).digest('hex').slice(0, 10)}.jpg`;
+copyFileSync(socialCached, join(DIST, 'assets', 'img', socialName));
 
 if (excerpt) {
   mkdirSync(join(DIST, dirname(excerpt.src)), { recursive: true });
@@ -223,6 +227,7 @@ function render(template) {
         }
         case 'paragraphs': return paragraphs(get(path), indent);
         case 'photo': return photoTag(path, indent);
+        case 'social': return socialName;
         case 'caption': return text(get(path)) ? `\n${indent}<figcaption>${esc(text(get(path)))}</figcaption>` : '';
         case 'sections': return get(path).map((s) =>
           `    <h2>${esc(text(s.heading))}</h2>\n    ${paragraphs(s.text, '    ')}`).join('\n\n');

@@ -91,7 +91,7 @@ The section stays hidden while the switch is off. The audio file loads only when
 
 ## Photos
 
-The originals live in `content/photos/`, stripped of metadata. `tools/build.mjs` grades and resizes each one into `dist/assets/img/photos/` as WebP at 640, 1024 and up to 1600 px wide, and writes the link-sharing image (`social-preview.jpg`, 1200×630) from the About photo. It applies one muted, warm grade so the photos read as a set, adds light grain to the ensemble shots, and strips all metadata, including any GPS location. The settings are `GRADE` and `SLOTS` near the top of the script. Output file names include a hash of the photo, so a replaced photo is never served from an old cache.
+The originals live in `content/photos/`, stripped of metadata. `tools/build.mjs` grades and resizes each one into `dist/assets/img/photos/` as WebP at 640, 1024 and up to 1600 px wide, and writes the link-sharing image (`social-preview-<hash>.jpg`, 1200×630, cropped from the top) from the About photo. It applies one muted, warm grade so the photos read as a set, adds light grain to the ensemble shots, and strips all metadata, including any GPS location. The settings are `GRADE` and `SLOTS` near the top of the script. Output file names include a hash of the photo, so a replaced photo is never served from an old cache.
 
 | Slot | Photo now | Where it appears |
 | --- | --- | --- |
