@@ -117,7 +117,7 @@ const NATURE = { quality: 64, grain: 0, widths: [640, 1024, 1600] };
 
 // Where each photo appears and how it loads. Alt text comes from content.
 const SLOTS = {
-  hero: { ...PEOPLE, path: 'hero.photo', alt: 'hero.photoAlt', sizes: '(min-width: 1200px) 55vw, 100vw', extra: 'fetchpriority="high"' },
+  hero: { ...PEOPLE, path: 'hero.photo', alt: 'hero.photoAlt', sizes: '(min-width: 1280px) 55vw, 100vw', extra: 'fetchpriority="high"' },
   about: { ...PEOPLE, path: 'about.photo', alt: 'about.photoAlt', sizes: '(min-width: 900px) 40vw, 100vw', extra: 'loading="lazy" decoding="async"' },
   interlude: { ...NATURE, path: 'interlude.photo', sizes: '100vw', extra: 'loading="lazy" decoding="async"' },
   leaf: { ...NATURE, quality: 62, widths: [640, 1024], path: 'booking.photo', className: 'booking__leaf', sizes: '(min-width: 960px) 24rem, 0px', extra: 'loading="lazy" decoding="async"' },
@@ -164,9 +164,10 @@ function processPhoto(name, slot) {
 
 function socialPreview(slot) {
   const file = join(ROOT, slot.source);
-  const out = join(CACHE, `social-${hashOf(file, 'social')}.jpg`);
+  const out = join(CACHE, `social-${hashOf(file, 'social-top')}.jpg`);
   if (!existsSync(out)) {
-    convert([file, '-auto-orient', '-strip', ...GRADE, '-resize', '1200x', '-gravity', 'center',
+    // Cropped from the bottom only, so nobody's head is trimmed.
+    convert([file, '-auto-orient', '-strip', ...GRADE, '-resize', '1200x', '-gravity', 'north',
       '-crop', '1200x630+0+0', '+repage', '-quality', '82', out]);
     console.log('  photo  social preview');
   }

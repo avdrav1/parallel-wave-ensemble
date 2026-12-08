@@ -203,27 +203,30 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px;
 .hero__photo { margin: 0; }
 .hero__photo img {
   display: block; width: 100%; height: auto;
-  aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 28%;
+  /* Cropped from the bottom only: the standing player's head reaches the
+     top edge of the photo, so the top is never trimmed. */
+  aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 0;
   background: var(--stone);
 }
 .hero__content { padding: clamp(20px, 4vh, 48px) var(--gutter) clamp(40px, 8vh, 96px); }
 @media (min-width: 640px) {
   /* Wide band: short enough that the headline and booking stay in view. */
-  .hero__photo img { aspect-ratio: auto; height: clamp(220px, 40svh, 420px); }
+  .hero__photo img { aspect-ratio: auto; height: clamp(240px, max(46svh, 34vw), 500px); }
 }
 
 /* Side by side only when the photo column is wide enough to hold all three players. */
-@media (min-width: 1200px) {
+@media (min-width: 1280px) {
   .hero {
-    /* A wide photo column keeps the crop close to the photo's own shape,
-       so cello, percussion and violin all stay in frame. */
+    /* A wide photo column, no taller than the photo is at that width (45vw),
+       keeps the crop close to the photo's own shape, so cello, percussion
+       and violin all stay in frame. */
     display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    min-height: min(calc(100svh - 80px), 760px);
+    min-height: min(calc(100svh - 80px), 45vw, 1000px);
   }
   .hero__photo { position: relative; }
   .hero__photo img {
     position: absolute; inset: 0; height: 100%;
-    object-position: 22% 40%;
+    object-position: 18% 0;
   }
   .hero__content {
     display: flex; flex-direction: column; justify-content: center;
