@@ -95,10 +95,10 @@ The originals live in `content/photos/`, stripped of metadata. `tools/build.mjs`
 
 | Slot | Photo now | Where it appears |
 | --- | --- | --- |
-| Hero | `listening` (rooftop, eyes down) | Side by side at 1200 px and wider, a wide band above the text on smaller screens |
+| Hero | `listening` (rooftop, eyes down) | Side by side at 1280 px and wider, a wide band above the text on smaller screens |
 | About | `rooftop` (percussionist facing the room) | About section and social preview |
 | Interlude | `lake` | Full width before Booking (decorative) |
-| Booking side photo | `leaf` | Beside the booking text on wide screens only (decorative) |
+| Booking | `arriving` (the three of you with a wheelbarrow of instruments) | Beside the booking text on wide screens, under it on phones |
 | Mailing list | `winter` (the three of you) | Mailing-list section |
 
 ## Graphic score

@@ -66,7 +66,8 @@ content:
           - { name: heading, label: Heading, type: string, required: true, options: { maxlength: 80 } }
           - { name: intro, label: Text, type: text, required: true, options: { maxlength: 400 } }
           - { name: smallPrint, label: Small print, type: text, options: { maxlength: 300 } }
-          - { name: photo, label: Side photo (wide screens only), type: image, required: true, options: { media: photos }, description: "A tall detail shot. Decoration, so it needs no description." }
+          - { name: photo, label: Photo, type: image, required: true, options: { media: photos }, description: "A tall (portrait) photo of the three of you works best. It sits beside the booking text on wide screens and under it on phones." }
+          - { name: photoAlt, label: Photo description, type: text, required: true, options: { maxlength: 300 } }
       - name: newsletter
         label: Mailing list
         type: object

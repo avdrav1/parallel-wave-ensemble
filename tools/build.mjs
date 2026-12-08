@@ -46,7 +46,7 @@ const REQUIRED = {
   'hero.photo': 0, 'hero.photoAlt': 300,
   'about.heading': 80, 'about.text': 2000, 'about.photo': 0, 'about.photoAlt': 300,
   'interlude.photo': 0,
-  'booking.heading': 80, 'booking.intro': 400, 'booking.photo': 0,
+  'booking.heading': 80, 'booking.intro': 400, 'booking.photo': 0, 'booking.photoAlt': 300,
   'newsletter.heading': 80, 'newsletter.intro': 300, 'newsletter.photo': 0, 'newsletter.photoAlt': 300,
   'privacy.intro': 600, 'privacy.updated': 40,
 };
@@ -120,7 +120,7 @@ const SLOTS = {
   hero: { ...PEOPLE, path: 'hero.photo', alt: 'hero.photoAlt', sizes: '(min-width: 1280px) 55vw, 100vw', extra: 'fetchpriority="high"' },
   about: { ...PEOPLE, path: 'about.photo', alt: 'about.photoAlt', sizes: '(min-width: 900px) 40vw, 100vw', extra: 'loading="lazy" decoding="async"' },
   interlude: { ...NATURE, path: 'interlude.photo', sizes: '100vw', extra: 'loading="lazy" decoding="async"' },
-  leaf: { ...NATURE, quality: 62, widths: [640, 1024], path: 'booking.photo', className: 'booking__leaf', sizes: '(min-width: 960px) 24rem, 0px', extra: 'loading="lazy" decoding="async"' },
+  booking: { ...PEOPLE, widths: [640, 1024], path: 'booking.photo', alt: 'booking.photoAlt', sizes: '(min-width: 960px) 24rem, 100vw', extra: 'loading="lazy" decoding="async"' },
   newsletter: { ...PEOPLE, path: 'newsletter.photo', alt: 'newsletter.photoAlt', sizes: '(min-width: 900px) 40vw, 100vw', extra: 'loading="lazy" decoding="async"' },
 };
 for (const slot of Object.values(SLOTS)) slot.source = mediaPath(get(slot.path), 'content/photos', slot.path);

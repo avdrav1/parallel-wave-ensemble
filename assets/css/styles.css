@@ -471,8 +471,8 @@ input[type="range"] {
 .score-phrase { grid-column: 1 / -1; width: 100%; max-width: 64rem; height: auto; justify-self: center; opacity: .9; }
 
 /* A faint wash of the time of day's light over the photos (none by day). */
-.hero__photo, .about__photo, .interlude, .newsletter__photo { position: relative; }
-.hero__photo::after, .about__photo::after, .interlude::after, .newsletter__photo::after {
+.hero__photo, .about__photo, .interlude, .booking__photo, .newsletter__photo { position: relative; }
+.hero__photo::after, .about__photo::after, .interlude::after, .booking__photo::after, .newsletter__photo::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: rgb(var(--photo-wash, 0 0 0) / var(--photo-wash-amount, 0));
   mix-blend-mode: soft-light;
@@ -492,12 +492,17 @@ input[type="range"] {
   grid-template-columns: minmax(0, 40rem);
 }
 .booking__intro p { font-size: 1.12rem; }
-.booking__leaf { display: none; }
+/* The band on their way to play. A wider crop on phones keeps the form close;
+   the top is favoured so faces and sky stay and the foreground goes. */
+.booking__photo { margin: 2rem 0 0; }
+.booking__photo img {
+  display: block; width: 100%; height: auto;
+  aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 38%;
+  background: var(--mist);
+}
 @media (min-width: 960px) {
-  .booking__leaf {
-    display: block; width: 100%; height: auto; margin-top: 3rem;
-    aspect-ratio: 4 / 5; object-fit: cover;
-  }
+  .booking__photo { margin-top: 3rem; }
+  .booking__photo img { aspect-ratio: 4 / 5; }
 }
 .fine { font-size: .9rem; color: var(--muted); }
 .booking__intro .fine { font-size: .9rem; }
