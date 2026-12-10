@@ -2,7 +2,7 @@
 import { announceSoundStart, onOtherSoundStart } from './sound-bus.js';
 import { track } from './analytics.js';
 
-export function initExcerpt(section, excerpt) {
+export function initExcerpt(section, excerpt, { id = 'excerpt', event = 'excerpt_played' } = {}) {
   if (!excerpt?.src) return;
 
   const toggle = section.querySelector('[data-excerpt-toggle]');
@@ -12,7 +12,9 @@ export function initExcerpt(section, excerpt) {
 
   section.querySelector('[data-excerpt-title]').textContent = excerpt.title || 'Live excerpt';
   section.querySelector('[data-excerpt-credit]').textContent = excerpt.credit || '';
-  seek.setAttribute('aria-label', `Seek in ${excerpt.title || 'excerpt'}`);
+  const name = excerpt.title || 'excerpt';
+  seek.setAttribute('aria-label', `Seek in ${name}`);
+  toggle.setAttribute('aria-label', `Play ${name}`);
   section.hidden = false;
 
   let audio = null;
@@ -34,8 +36,8 @@ export function initExcerpt(section, excerpt) {
       render();
     });
     audio.addEventListener('play', () => {
-      announceSoundStart('excerpt');
-      track('excerpt_played', { once: true });
+      announceSoundStart(id);
+      track(event, { once: true });
       setPlaying(true);
     });
     audio.addEventListener('pause', () => setPlaying(false));
@@ -68,12 +70,12 @@ export function initExcerpt(section, excerpt) {
     if (audio) audio.currentTime = Number(seek.value);
   });
 
-  // Bowls take over: pause the recording first.
-  onOtherSoundStart('excerpt', () => audio?.pause());
+  // Bowls or another recording take over: pause this one first.
+  onOtherSoundStart(id, () => audio?.pause());
 
   function setPlaying(playing) {
     toggle.toggleAttribute('data-playing', playing);
-    toggle.setAttribute('aria-label', playing ? 'Pause excerpt' : 'Play excerpt');
+    toggle.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${name}`);
   }
 
   function render(position) {

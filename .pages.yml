@@ -47,6 +47,50 @@ content:
           - { name: photo, label: Photo, type: image, required: true, options: { media: photos }, description: "Also used as the preview image when someone shares the site." }
           - { name: photoAlt, label: Photo description, type: text, required: true, options: { maxlength: 300 } }
           - { name: photoCredit, label: Photo credit, type: string, options: { maxlength: 120 }, description: "Optional, e.g. Photo: Jane Smith" }
+      - name: musicians
+        label: The musicians
+        type: object
+        description: "A short bio for each of you. The section appears on the site once at least one musician is added."
+        fields:
+          - { name: heading, label: Heading, type: string, options: { maxlength: 80 } }
+          - name: people
+            label: Musicians
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{name}"
+            fields:
+              - { name: name, label: Name, type: string, required: true }
+              - { name: instrument, label: Instrument, type: string, description: "e.g. Cello. Cello, violin and percussion each get their line from the score drawn above the name." }
+              - { name: bio, label: Bio, type: text, required: true, options: { maxlength: 1200 }, description: "A paragraph or two. Leave an empty line between paragraphs." }
+              - { name: photo, label: Portrait, type: image, options: { media: photos }, description: "Optional. A portrait with your face in the upper half works best. Add one for everyone or for no one, so the columns match." }
+              - { name: photoAlt, label: Portrait description, type: text, options: { maxlength: 300 }, description: "Needed if there is a portrait: one sentence for people who can't see it." }
+      - name: events
+        label: Events
+        type: object
+        description: "Upcoming and previous performances. The section appears on the site once at least one event is added. Events move from Upcoming to Previous by themselves, the day after their date."
+        fields:
+          - { name: heading, label: Heading, type: string, options: { maxlength: 80 } }
+          - { name: upcomingEmpty, label: Shown when nothing is upcoming, type: string, options: { maxlength: 200 }, description: "A link to the mailing list follows this sentence." }
+          - name: items
+            label: Events
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{date} · {title}"
+            fields:
+              - { name: title, label: Title, type: string, required: true, options: { maxlength: 100 } }
+              - { name: date, label: Date, type: date, required: true, options: { format: "yyyy-MM-dd" } }
+              - { name: time, label: Time, type: string, description: "Optional, e.g. 7 pm" }
+              - { name: venue, label: Venue, type: string }
+              - { name: location, label: Town or city, type: string }
+              - { name: note, label: Note, type: text, options: { maxlength: 400 }, description: "Optional. A sentence or two about the gathering." }
+              - { name: link, label: Link, type: string, pattern: { regex: "^(https?://.*)?$", message: "Start with https://" }, description: "Optional: tickets, the venue's page, or a video." }
+              - { name: linkLabel, label: Link text, type: string, description: "Optional, e.g. Tickets. Defaults to Details." }
+              - { name: audio, label: Music sample, type: file, options: { media: audio }, description: "Optional. MP3 or M4A, a few minutes at most. Only upload a recording everyone in it has agreed to publish." }
+              - { name: audioTitle, label: Sample title, type: string, options: { maxlength: 80 }, description: "Optional. Defaults to “A moment from” and the event's title." }
       - name: excerpt
         label: Recording section
         type: object

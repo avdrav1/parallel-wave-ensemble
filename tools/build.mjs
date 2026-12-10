@@ -53,6 +53,7 @@ const REQUIRED = {
 const OPTIONAL = {
   'meta.shareTitle': 100, 'meta.shareDescription': 300, 'about.photoCredit': 120,
   'booking.smallPrint': 300, 'excerpt.heading': 80, 'excerpt.note': 200,
+  'musicians.heading': 80, 'events.heading': 80, 'events.upcomingEmpty': 200,
 };
 for (const [path, max] of Object.entries({ ...REQUIRED, ...OPTIONAL })) {
   const v = get(path);
@@ -102,6 +103,46 @@ if (site.excerpt?.enabled) {
   if (audio) excerpt = { src: audio, title: text(site.excerpt.title), credit: text(site.excerpt.credit) };
 }
 
+// Musicians and events are lists the band fills in. Each section appears on
+// the page only once it has at least one entry.
+const list = (path) => (Array.isArray(get(path)) ? get(path) : []);
+
+const musicians = [];
+for (const [i, person] of list('musicians.people').entries()) {
+  const name = text(person?.name), bio = text(person?.bio);
+  const who = name || `musician ${i + 1}`;
+  if (!name) { fail(`musician ${i + 1} has no name`); continue; }
+  if (!bio) { fail(`${who} has no bio`); continue; }
+  if (bio.length > 1200) fail(`${who}'s bio is ${bio.length} characters; keep it to 1200`);
+  let photo = null;
+  if (text(person.photo)) {
+    photo = mediaPath(person.photo, 'content/photos', `${who}'s photo`);
+    if (!text(person.photoAlt)) fail(`${who}'s photo needs a description`);
+  }
+  musicians.push({ name, bio, instrument: text(person.instrument), photo, photoAlt: text(person.photoAlt) });
+}
+
+const events = [];
+for (const [i, item] of list('events.items').entries()) {
+  const title = text(item?.title);
+  const what = title ? `event "${title}"` : `event ${i + 1}`;
+  if (!title) { fail(`event ${i + 1} has no title`); continue; }
+  const date = text(item.date).slice(0, 10);
+  const [y, m, d] = date.split('-').map(Number);
+  const day = new Date(Date.UTC(y, m - 1, d));
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || day.getUTCMonth() !== m - 1) { fail(`${what} needs a date`); continue; }
+  const link = text(item.link);
+  if (link && !/^https?:\/\/[^\s<>"]+$/.test(link)) { fail(`${what}: the link must start with https://`); continue; }
+  if (text(item.note).length > 400) fail(`${what}: the note is ${text(item.note).length} characters; keep it to 400`);
+  const audio = text(item.audio) ? mediaPath(item.audio, 'content/audio', `${what} recording`) : null;
+  events.push({
+    title, date, day, link, audio,
+    time: text(item.time), venue: text(item.venue), location: text(item.location), note: text(item.note),
+    linkLabel: text(item.linkLabel) || 'Details',
+    audioTitle: text(item.audioTitle) || `A moment from ${title}`,
+  });
+}
+
 // --- Photos ------------------------------------------------------------------
 
 // One warm, slightly matte grade so every photo reads as part of a set:
@@ -124,6 +165,12 @@ const SLOTS = {
   newsletter: { ...PEOPLE, path: 'newsletter.photo', alt: 'newsletter.photoAlt', sizes: '(min-width: 900px) 40vw, 100vw', extra: 'loading="lazy" decoding="async"' },
 };
 for (const slot of Object.values(SLOTS)) slot.source = mediaPath(get(slot.path), 'content/photos', slot.path);
+// A portrait for each musician who has one.
+musicians.forEach((person, i) => {
+  if (!person.photo) return;
+  person.slot = `musician-${i + 1}`;
+  SLOTS[person.slot] = { ...PEOPLE, widths: [640, 1024], source: person.photo, altText: person.photoAlt, sizes: '(min-width: 900px) 24rem, 100vw', extra: 'loading="lazy" decoding="async"' };
+});
 
 if (errors.length) {
   console.error(`The site wasn't built. Fix these in content/ (or in Pages CMS):\n${errors.map((e) => `  - ${e}`).join('\n')}`);
@@ -195,22 +242,115 @@ const socialCached = socialPreview(SLOTS.about);
 const socialName = `social-preview-${createHash('sha256').update(readFileSync(socialCached)).digest('hex').slice(0, 10)}.jpg`;
 copyFileSync(socialCached, join(DIST, 'assets', 'img', socialName));
 
-if (excerpt) {
-  mkdirSync(join(DIST, dirname(excerpt.src)), { recursive: true });
-  copyFileSync(join(ROOT, excerpt.src), join(DIST, excerpt.src));
+for (const src of new Set([excerpt?.src, ...events.map((e) => e.audio)].filter(Boolean))) {
+  mkdirSync(join(DIST, dirname(src)), { recursive: true });
+  copyFileSync(join(ROOT, src), join(DIST, src));
 }
 
 function photoTag(name, indent) {
   const slot = SLOTS[name], p = photos[name];
   const url = (f) => `assets/img/photos/${f.out}`;
   const mid = p.files.find((f) => f.w === 1024) || p.files.at(-1);
-  const alt = slot.alt ? esc(text(get(slot.alt))) : '';
+  const alt = esc(slot.altText ?? (slot.alt ? text(get(slot.alt)) : ''));
   return [
     `<img${slot.className ? ` class="${slot.className}"` : ''} srcset="${p.files.map((f) => `${url(f)} ${f.w}w`).join(', ')}"`,
     `     sizes="${slot.sizes}"`,
     `     src="${url(mid)}" width="${p.width}" height="${p.height}" ${slot.extra}`,
     `     alt="${alt}">`,
   ].join(`\n${indent}`);
+}
+
+// --- Musicians and events ------------------------------------------------------
+
+// Whole sections written here rather than in the template, because they are
+// lists and disappear when empty.
+const blocks = { musicians: '', events: '', navEvents: '' };
+
+// The instrument's line from the graphic score, when the instrument is one of ours.
+const scoreMark = (instrument) => {
+  const mark = /cello/i.test(instrument) ? 'cello' : /violin|viola|fiddle/i.test(instrument) ? 'violin' : /percussion|drum/i.test(instrument) ? 'percussion' : '';
+  return mark ? `<img class="musician__mark" src="assets/img/score/${mark}.svg" alt="" width="600" height="40">` : '';
+};
+
+if (musicians.length) {
+  const cards = musicians.map((person) => [
+    '        <li class="musician">',
+    person.slot ? `          <figure class="musician__photo">\n            ${photoTag(person.slot, '            ')}\n          </figure>` : '',
+    scoreMark(person.instrument) && `          ${scoreMark(person.instrument)}`,
+    `          <h3 class="musician__name">${esc(person.name)}</h3>`,
+    person.instrument && `          <p class="musician__instrument">${esc(person.instrument)}</p>`,
+    `          ${paragraphs(person.bio, '          ')}`,
+    '        </li>',
+  ].filter(Boolean).join('\n')).join('\n');
+  blocks.musicians = `<!-- The musicians -->
+    <section id="musicians" class="section musicians" aria-labelledby="musicians-title">
+      <h2 id="musicians-title">${esc(text(get('musicians.heading')) || 'The musicians')}</h2>
+      <ul class="musicians__list">
+${cards}
+      </ul>
+    </section>`;
+}
+
+if (events.length) {
+  const fmt = (options) => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...options });
+  const eventItem = (e) => {
+    const where = [fmt({ weekday: 'long' }).format(e.day), e.time, [e.venue, e.location].filter(Boolean).join(', ')].filter(Boolean);
+    return [
+      `          <li class="event" data-date="${e.date}">`,
+      `            <time class="event__date" datetime="${e.date}"><span class="event__day">${fmt({ month: 'long', day: 'numeric' }).format(e.day)}</span> <span class="event__year">${e.day.getUTCFullYear()}</span></time>`,
+      '            <div class="event__body">',
+      `              <h4 class="event__title">${esc(e.title)}</h4>`,
+      `              <p class="event__where">${where.map(esc).join(' · ')}</p>`,
+      e.note && `              <p class="event__note">${esc(e.note)}</p>`,
+      e.link && `              <p class="event__link"><a class="text-link" href="${esc(e.link)}" rel="noopener">${esc(e.linkLabel)}</a></p>`,
+      e.audio && `              <div class="sample" data-sample data-src="${esc(e.audio)}" data-title="${esc(e.audioTitle)}" hidden>
+                <div class="player">
+                  <button type="button" class="player__toggle" data-excerpt-toggle>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-play"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-pause"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+                  </button>
+                  <div class="player__body">
+                    <p class="player__title" data-excerpt-title></p>
+                    <div class="player__timeline">
+                      <input type="range" min="0" max="100" step="0.1" value="0" data-excerpt-seek disabled>
+                      <span class="player__time" data-excerpt-time>0:00</span>
+                    </div>
+                    <p class="player__credit" data-excerpt-credit></p>
+                  </div>
+                </div>
+                <p class="player__error" role="status" data-excerpt-status></p>
+              </div>
+              <noscript><p class="event__link"><a class="text-link" href="${esc(e.audio)}">Listen: ${esc(e.audioTitle)}</a></p></noscript>`,
+      '            </div>',
+      '          </li>',
+    ].filter(Boolean).join('\n');
+  };
+  // Sorted here by the build's date; the page sorts again by the visitor's
+  // date, so an event moves to Previous the day after it happens.
+  const today = new Date().toISOString().slice(0, 10);
+  const upcoming = events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+  const past = events.filter((e) => e.date < today).sort((a, b) => b.date.localeCompare(a.date));
+  const hide = (yes) => (yes ? ' hidden' : '');
+  blocks.navEvents = '<li class="nav__extra"><a href="#events">Events</a></li>';
+  blocks.events = `<!-- Events -->
+    <section id="events" class="section events" aria-labelledby="events-title" data-events>
+      <div class="events__inner">
+        <h2 id="events-title">${esc(text(get('events.heading')) || 'Gatherings')}</h2>
+        <div class="events__group" data-events-upcoming>
+          <h3 class="events__label">Upcoming</h3>
+          <ol class="events__list"${hide(!upcoming.length)}>
+${upcoming.map(eventItem).join('\n')}
+          </ol>
+          <p class="events__empty"${hide(upcoming.length)}>${esc(text(get('events.upcomingEmpty')) || 'No dates announced right now.')} <a href="#stay-in-touch">Hear about the next gathering</a>.</p>
+        </div>
+        <div class="events__group" data-events-past${hide(!past.length)}>
+          <h3 class="events__label">Previous</h3>
+          <ol class="events__list">
+${past.map(eventItem).join('\n')}
+          </ol>
+        </div>
+      </div>
+    </section>`;
 }
 
 function render(template) {
@@ -228,6 +368,7 @@ function render(template) {
         case 'paragraphs': return paragraphs(get(path), indent);
         case 'photo': return photoTag(path, indent);
         case 'social': return socialName;
+        case 'block': return blocks[path];
         case 'caption': return text(get(path)) ? `\n${indent}<figcaption>${esc(text(get(path)))}</figcaption>` : '';
         case 'sections': return get(path).map((s) =>
           `    <h2>${esc(text(s.heading))}</h2>\n    ${paragraphs(s.text, '    ')}`).join('\n\n');

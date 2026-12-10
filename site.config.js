@@ -53,7 +53,8 @@ export default {
 
   // Analytics hook. Receives only an event name — never form contents or
   // email addresses. Events: instrument_activated, booking_form_started,
-  // booking_inquiry_sent, newsletter_signup_sent, excerpt_played.
+  // booking_inquiry_sent, newsletter_signup_sent, excerpt_played,
+  // event_sample_played.
   // Example (Plausible): send: (name) => window.plausible?.(name)
   analytics: {
     send: null,

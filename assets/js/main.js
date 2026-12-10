@@ -54,6 +54,34 @@ safely('excerpt', () => {
   if (section && config.excerpt?.src) return import('./excerpt.js').then((m) => m.initExcerpt(section, config.excerpt));
 });
 
+// Recordings attached to events. Each is its own player; starting one pauses the others.
+safely('samples', () => {
+  const samples = [...document.querySelectorAll('[data-sample]')];
+  if (!samples.length) return;
+  return import('./excerpt.js').then((m) => samples.forEach((el, i) =>
+    m.initExcerpt(el, { src: el.dataset.src, title: el.dataset.title }, { id: `sample-${i}`, event: 'event_sample_played' })));
+});
+
+// Events are sorted when the site is built. Sort them again by the visitor's
+// own date, so an event moves from Upcoming to Previous the day after it happens.
+safely('events', () => {
+  const section = document.querySelector('[data-events]');
+  if (!section) return;
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const all = [...section.querySelectorAll('.event')];
+  const upcoming = all.filter((e) => e.dataset.date >= today).sort((a, b) => a.dataset.date.localeCompare(b.dataset.date));
+  const past = all.filter((e) => e.dataset.date < today).sort((a, b) => b.dataset.date.localeCompare(a.dataset.date));
+  const upcomingGroup = section.querySelector('[data-events-upcoming]');
+  const pastGroup = section.querySelector('[data-events-past]');
+  const upcomingList = upcomingGroup.querySelector('.events__list');
+  upcomingList.replaceChildren(...upcoming);
+  pastGroup.querySelector('.events__list').replaceChildren(...past);
+  upcomingList.hidden = !upcoming.length;
+  upcomingGroup.querySelector('.events__empty').hidden = upcoming.length > 0;
+  pastGroup.hidden = !past.length;
+});
+
 safely('instrument', () => {
   const root = document.querySelector('[data-instrument]');
   if (!root) return;

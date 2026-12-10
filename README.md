@@ -8,7 +8,7 @@ It's plain HTML, CSS and JavaScript modules. The band edits the words, photos an
 
 1. Open https://app.pagescms.org and sign in with the email address you were invited with. No GitHub account is needed.
 2. Pick **Parallel Wave Ensemble**, then one of:
-   - **Home page:** every heading, paragraph, button label and photo, plus how the site appears in search results and when shared
+   - **Home page:** every heading, paragraph, button label and photo, the musicians' bios, the list of events, plus how the site appears in search results and when shared
    - **Site and links:** contact email, social links, and the recording (with a switch to show or hide it)
    - **Privacy page**
 3. Make your change and press **Save**. The live site updates in about two minutes.
@@ -19,6 +19,8 @@ Tips:
 - **Photos:** upload the original from your phone or camera. The site grades, resizes and compresses it to match the others, so there's no need to edit it first. Use JPEG, PNG or WebP (on an iPhone, choose **Most Compatible** under Settings → Camera → Formats, or share the photo as JPEG).
 - **Turn off location before uploading** (iPhone: tap **Options** at the top of the share sheet and turn off **Location**). The published photos never include location, and a workflow strips it from the uploaded file. But this repository is public, and the upload itself stays in its history.
 - **Photo descriptions** are read aloud to people who can't see the photo. One plain sentence about who is in it and what they're doing is perfect.
+- **Musicians:** under **The musicians**, add an entry for each of you: name, instrument, a short bio and, if you like, a portrait. The section appears on the site once there is at least one entry.
+- **Events:** under **Events**, add each performance with its date. Upcoming ones are listed first; the day after its date an event moves to **Previous** by itself. A past event can carry a music sample (MP3 or M4A). Only upload a recording everyone in it has agreed to publish. The section, and the Events link at the top of the page, appear once there is at least one event.
 - **If a save doesn't appear on the site**, something required is probably empty or too long. The site keeps showing the last good version. Ask the developer, who can see the reason in the repository's Actions tab.
 
 ## Run it locally

@@ -20,6 +20,15 @@
     "photoAlt": "The ensemble performing outdoors on a rooftop: cello, a cluster of hand drums with the percussionist smiling toward the listeners, and violin.",
     "photoCredit": ""
   },
+  "musicians": {
+    "heading": "The musicians",
+    "people": []
+  },
+  "events": {
+    "heading": "Gatherings",
+    "upcomingEmpty": "No dates announced right now.",
+    "items": []
+  },
   "excerpt": {
     "heading": "A moment from a performance",
     "note": "A past moment. Every performance is different."

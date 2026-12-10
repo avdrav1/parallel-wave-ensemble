@@ -162,6 +162,9 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px;
 .nav .nav__book { border: 1px solid var(--charcoal); padding: 0 1.1rem; }
 .nav .nav__book:hover { background: var(--charcoal); color: var(--ivory); text-decoration: none; }
 
+/* The Events link gives way first, so About and Book always fit beside the name. */
+@media (max-width: 599px) { .nav .nav__extra { display: none; } }
+
 @media (max-width: 380px) {
   .wordmark { font-size: 1.1rem; max-width: 9em; }
   .nav a { padding: 0 .55rem; }
@@ -436,6 +439,55 @@ input[type="range"] {
   .about:has(.about__photo) { grid-template-columns: minmax(0, 30rem) minmax(0, 40rem); gap: clamp(3rem, 6vw, 6rem); }
 }
 
+/* The musicians: one column each on wide screens, each under their line from the score */
+.musicians h2, .musicians__list { max-width: 76rem; margin-inline: auto; }
+.musicians h2 { margin-bottom: 1.2em; }
+.musicians__list {
+  list-style: none; padding: 0;
+  display: grid; gap: 3.5rem clamp(2.5rem, 5vw, 5rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+.musician { max-width: var(--measure); }
+.musician__photo { margin: 0 0 1.6rem; position: relative; }
+.musician__photo img {
+  display: block; width: 100%; height: auto;
+  aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%;
+  background: var(--stone);
+}
+.musician__mark { display: block; width: 100%; max-width: 15rem; height: auto; margin-bottom: 1rem; }
+.musician__name {
+  font-family: var(--serif); font-weight: 500; font-size: 1.9rem; line-height: 1.1;
+  letter-spacing: -0.01em; margin: 0;
+}
+.musician__instrument { font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--muted); margin: .1rem 0 0; }
+.musician__name + p:not(.musician__instrument), .musician__instrument + p { margin-top: 1rem; }
+.musician p:last-child { margin-bottom: 0; }
+
+/* Events: a plain list, date in the margin, a rule between gatherings */
+.events { background: var(--stone); }
+.events__inner { max-width: 58rem; margin: 0 auto; }
+.events__group + .events__group { margin-top: clamp(3rem, 7vw, 5rem); }
+.events__label { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.35rem; margin: 0 0 .6rem; }
+.events__list { list-style: none; margin: 0; padding: 0; }
+.events__empty { font-size: 1.12rem; margin: 0; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.event { display: grid; gap: .5rem; padding: 1.6rem 0; border-top: 1px solid var(--line); }
+.event__date { font-family: var(--serif); font-size: 1.35rem; line-height: 1.2; }
+.event__year { color: var(--muted); }
+.event__title {
+  font-family: var(--serif); font-weight: 500; font-size: 1.7rem; line-height: 1.15;
+  letter-spacing: -0.01em; margin: 0 0 .3rem; text-wrap: balance;
+}
+.event__where { color: var(--muted); margin: 0; }
+.event__note { margin: .8rem 0 0; max-width: var(--measure); }
+.event__link { margin: .3rem 0 0; }
+.event .player { background: var(--ivory); margin-top: 1.2rem; max-width: var(--measure); }
+@media (min-width: 720px) {
+  .event { grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem; padding: 2rem 0; }
+  .event__date { font-size: 1.5rem; padding-top: .15rem; }
+  .event__day, .event__year { display: block; }
+  .event__year { font-size: 1.1rem; }
+}
+
 /* Excerpt player */
 .excerpt { max-width: calc(var(--measure) + 2 * var(--gutter)); margin: 0 auto; }
 .excerpt__note { color: var(--muted); }
@@ -472,7 +524,7 @@ input[type="range"] {
 
 /* A faint wash of the time of day's light over the photos (none by day). */
 .hero__photo, .about__photo, .interlude, .booking__photo, .newsletter__photo { position: relative; }
-.hero__photo::after, .about__photo::after, .interlude::after, .booking__photo::after, .newsletter__photo::after {
+.hero__photo::after, .about__photo::after, .musician__photo::after, .interlude::after, .booking__photo::after, .newsletter__photo::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: rgb(var(--photo-wash, 0 0 0) / var(--photo-wash-amount, 0));
   mix-blend-mode: soft-light;

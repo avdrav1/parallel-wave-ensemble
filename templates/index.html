@@ -34,6 +34,7 @@
     <nav aria-label="Main">
       <ul class="nav">
         <li><a href="#about">About</a></li>
+        {{block navEvents}}
         <li><a class="nav__book" href="#book">Book</a></li>
       </ul>
     </nav>
@@ -104,6 +105,8 @@
       </figure>
     </section>
 
+    {{block musicians}}
+
     <!-- Optional live excerpt: shown only when content/site.json turns the excerpt on. -->
     <section id="listen" class="section excerpt" aria-labelledby="excerpt-heading" data-excerpt hidden>
       <h2 id="excerpt-heading">{{excerpt.heading}}</h2>
@@ -124,6 +127,8 @@
       </div>
       <p class="player__error" role="status" data-excerpt-status></p>
     </section>
+
+    {{block events}}
 
     <!-- Interlude -->
     <figure class="interlude" aria-hidden="true">
