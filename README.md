@@ -20,7 +20,7 @@ Tips:
 - **Turn off location before uploading** (iPhone: tap **Options** at the top of the share sheet and turn off **Location**). The published photos never include location, and a workflow strips it from the uploaded file. But this repository is public, and the upload itself stays in its history.
 - **Photo descriptions** are read aloud to people who can't see the photo. One plain sentence about who is in it and what they're doing is perfect.
 - **Musicians:** under **The musicians**, add an entry for each of you: name, instrument, a short bio and, if you like, a portrait. The section appears on the site once there is at least one entry.
-- **Events:** under **Events**, add each performance with its date. Upcoming ones are listed first; the day after its date an event moves to **Previous** by itself. A past event can carry a music sample (MP3 or M4A). Only upload a recording everyone in it has agreed to publish. The section, and the Events link at the top of the page, appear once there is at least one event.
+- **Events:** under **Events**, add each performance with its date. Upcoming ones are listed first; the day after its date an event moves to **Previous** by itself. Each event has a **Recordings** list: add as many recordings from that gathering as you like (MP3 or M4A), and each gets its own player under the event. Only upload a recording everyone in it has agreed to publish. The section, and the Events link at the top of the page, appear once there is at least one event.
 - **If a save doesn't appear on the site**, something required is probably empty or too long. The site keeps showing the last good version. Ask the developer, who can see the reason in the repository's Actions tab.
 
 ## Run it locally

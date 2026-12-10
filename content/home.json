@@ -59,8 +59,7 @@
         "note": "Placeholder note: a sentence or two about what to expect at this gathering.",
         "link": "",
         "linkLabel": "",
-        "audio": "",
-        "audioTitle": ""
+        "recordings": []
       },
       {
         "title": "Placeholder previous event",
@@ -68,11 +67,10 @@
         "time": "",
         "venue": "Venue name",
         "location": "Town",
-        "note": "Placeholder note about a past performance. A music sample can be attached here.",
+        "note": "Placeholder note about a past performance. Recordings from the gathering can be added here.",
         "link": "",
         "linkLabel": "",
-        "audio": "",
-        "audioTitle": ""
+        "recordings": []
       }
     ]
   },

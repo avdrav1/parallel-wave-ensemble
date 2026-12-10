@@ -134,12 +134,19 @@ for (const [i, item] of list('events.items').entries()) {
   const link = text(item.link);
   if (link && !/^https?:\/\/[^\s<>"]+$/.test(link)) { fail(`${what}: the link must start with https://`); continue; }
   if (text(item.note).length > 400) fail(`${what}: the note is ${text(item.note).length} characters; keep it to 400`);
-  const audio = text(item.audio) ? mediaPath(item.audio, 'content/audio', `${what} recording`) : null;
+  // Any number of recordings from the gathering, each with its own player.
+  const given = Array.isArray(item.recordings) ? item.recordings : [];
+  const recordings = [];
+  for (const [j, rec] of given.entries()) {
+    if (!text(rec?.audio)) { fail(`${what}: recording ${j + 1} has no audio file`); continue; }
+    const src = mediaPath(rec.audio, 'content/audio', `${what}, recording ${j + 1}`);
+    const fallback = given.length > 1 ? `Recording ${j + 1} from ${title}` : `A moment from ${title}`;
+    if (src) recordings.push({ src, title: text(rec.title) || fallback });
+  }
   events.push({
-    title, date, day, link, audio,
+    title, date, day, link, recordings,
     time: text(item.time), venue: text(item.venue), location: text(item.location), note: text(item.note),
     linkLabel: text(item.linkLabel) || 'Details',
-    audioTitle: text(item.audioTitle) || `A moment from ${title}`,
   });
 }
 
@@ -242,7 +249,7 @@ const socialCached = socialPreview(SLOTS.booking);
 const socialName = `social-preview-${createHash('sha256').update(readFileSync(socialCached)).digest('hex').slice(0, 10)}.jpg`;
 copyFileSync(socialCached, join(DIST, 'assets', 'img', socialName));
 
-for (const src of new Set([excerpt?.src, ...events.map((e) => e.audio)].filter(Boolean))) {
+for (const src of new Set([excerpt?.src, ...events.flatMap((e) => e.recordings.map((r) => r.src))].filter(Boolean))) {
   mkdirSync(join(DIST, dirname(src)), { recursive: true });
   copyFileSync(join(ROOT, src), join(DIST, src));
 }
@@ -303,7 +310,7 @@ if (events.length) {
       `              <p class="event__where">${where.map(esc).join(' · ')}</p>`,
       e.note && `              <p class="event__note">${esc(e.note)}</p>`,
       e.link && `              <p class="event__link"><a class="text-link" href="${esc(e.link)}" rel="noopener">${esc(e.linkLabel)}</a></p>`,
-      e.audio && `              <div class="sample" data-sample data-src="${esc(e.audio)}" data-title="${esc(e.audioTitle)}" hidden>
+      ...e.recordings.map((r) => `              <div class="sample" data-sample data-src="${esc(r.src)}" data-title="${esc(r.title)}" hidden>
                 <div class="player">
                   <button type="button" class="player__toggle" data-excerpt-toggle>
                     <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-play"><path d="M8 5.5v13l10.5-6.5z"/></svg>
@@ -320,7 +327,7 @@ if (events.length) {
                 </div>
                 <p class="player__error" role="status" data-excerpt-status></p>
               </div>
-              <noscript><p class="event__link"><a class="text-link" href="${esc(e.audio)}">Listen: ${esc(e.audioTitle)}</a></p></noscript>`,
+              <noscript><p class="event__link"><a class="text-link" href="${esc(r.src)}">Listen: ${esc(r.title)}</a></p></noscript>`),
       '            </div>',
       '          </li>',
     ].filter(Boolean).join('\n');

@@ -89,8 +89,14 @@ content:
               - { name: note, label: Note, type: text, options: { maxlength: 400 }, description: "Optional. A sentence or two about the gathering." }
               - { name: link, label: Link, type: string, pattern: { regex: "^(https?://.*)?$", message: "Start with https://" }, description: "Optional: tickets, the venue's page, or a video." }
               - { name: linkLabel, label: Link text, type: string, description: "Optional, e.g. Tickets. Defaults to Details." }
-              - { name: audio, label: Music sample, type: file, options: { media: audio }, description: "Optional. MP3 or M4A, a few minutes at most. Only upload a recording everyone in it has agreed to publish." }
-              - { name: audioTitle, label: Sample title, type: string, options: { maxlength: 80 }, description: "Optional. Defaults to “A moment from” and the event's title." }
+              - name: recordings
+                label: Recordings
+                type: object
+                list: true
+                description: "Optional. Add as many recordings from this gathering as you like. Each gets its own player under the event."
+                fields:
+                  - { name: audio, label: Audio file, type: file, required: true, options: { media: audio }, description: "MP3 or M4A, a few minutes at most. Only upload a recording everyone in it has agreed to publish." }
+                  - { name: title, label: Title, type: string, options: { maxlength: 80 }, description: "Optional. Defaults to “A moment from” and the event's title." }
       - name: excerpt
         label: Recording section
         type: object

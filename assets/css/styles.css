@@ -482,6 +482,7 @@ input[type="range"] {
 .event__note { margin: .8rem 0 0; max-width: var(--measure); }
 .event__link { margin: .3rem 0 0; }
 .event .player { background: var(--ivory); margin-top: 1.2rem; max-width: var(--measure); }
+.sample ~ .sample .player { margin-top: .7rem; }
 @media (min-width: 720px) {
   .event { grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem; padding: 2rem 0; }
   .event__date { font-size: 1.5rem; padding-top: .15rem; }
