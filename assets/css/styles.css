@@ -433,7 +433,8 @@ input[type="range"] {
 .about__text p { font-size: 1.12rem; }
 .about__photo { margin: 0; }
 .about__photo { max-width: 40rem; }
-.about__photo img { display: block; width: 100%; height: auto; }
+/* Never cropped. A tall photo is held to the height of the screen instead. */
+.about__photo img { display: block; width: auto; max-width: 100%; height: auto; max-height: min(44rem, 85svh); margin-inline: auto; }
 .about__photo figcaption { font-size: .8rem; color: var(--muted); margin-top: .5rem; }
 @media (min-width: 900px) {
   .about:has(.about__photo) { grid-template-columns: minmax(0, 30rem) minmax(0, 40rem); gap: clamp(3rem, 6vw, 6rem); }
@@ -544,18 +545,10 @@ input[type="range"] {
   grid-template-columns: minmax(0, 40rem);
 }
 .booking__intro p { font-size: 1.12rem; }
-/* The band on their way to play. A wider crop on phones keeps the form close;
-   the top is favoured so faces and sky stay and the foreground goes. */
+/* Shown whole, in the photo's own shape, so nobody is cropped out. */
 .booking__photo { margin: 2rem 0 0; }
-.booking__photo img {
-  display: block; width: 100%; height: auto;
-  aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 38%;
-  background: var(--mist);
-}
-@media (min-width: 960px) {
-  .booking__photo { margin-top: 3rem; }
-  .booking__photo img { aspect-ratio: 4 / 5; }
-}
+.booking__photo img { display: block; width: 100%; height: auto; background: var(--mist); }
+@media (min-width: 960px) { .booking__photo { margin-top: 3rem; } }
 .fine { font-size: .9rem; color: var(--muted); }
 .booking__intro .fine { font-size: .9rem; }
 @media (min-width: 960px) {

@@ -44,7 +44,7 @@ content:
         fields:
           - { name: heading, label: Heading, type: string, required: true, options: { maxlength: 80 } }
           - { name: text, label: Text, type: text, required: true, options: { maxlength: 2000 }, description: "Leave an empty line between paragraphs." }
-          - { name: photo, label: Photo, type: image, required: true, options: { media: photos }, description: "Also used as the preview image when someone shares the site." }
+          - { name: photo, label: Photo, type: image, required: true, options: { media: photos }, description: "Shown whole, never cropped, so any shape works." }
           - { name: photoAlt, label: Photo description, type: text, required: true, options: { maxlength: 300 } }
           - { name: photoCredit, label: Photo credit, type: string, options: { maxlength: 120 }, description: "Optional, e.g. Photo: Jane Smith" }
       - name: musicians
@@ -110,7 +110,7 @@ content:
           - { name: heading, label: Heading, type: string, required: true, options: { maxlength: 80 } }
           - { name: intro, label: Text, type: text, required: true, options: { maxlength: 400 } }
           - { name: smallPrint, label: Small print, type: text, options: { maxlength: 300 } }
-          - { name: photo, label: Photo, type: image, required: true, options: { media: photos }, description: "A tall (portrait) photo of the three of you works best. It sits beside the booking text on wide screens and under it on phones." }
+          - { name: photo, label: Photo, type: image, required: true, options: { media: photos }, description: "Sits beside the booking text on wide screens and under it on phones. Also used as the preview image when someone shares the site, so a wide photo with your heads near the top works best." }
           - { name: photoAlt, label: Photo description, type: text, required: true, options: { maxlength: 300 } }
       - name: newsletter
         label: Mailing list

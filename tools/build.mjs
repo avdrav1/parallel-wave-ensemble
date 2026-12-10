@@ -238,7 +238,7 @@ for (const [name, slot] of Object.entries(SLOTS)) {
 }
 // The name carries the image's hash: apps that show link previews keep the old
 // picture for as long as its address stays the same.
-const socialCached = socialPreview(SLOTS.about);
+const socialCached = socialPreview(SLOTS.booking);
 const socialName = `social-preview-${createHash('sha256').update(readFileSync(socialCached)).digest('hex').slice(0, 10)}.jpg`;
 copyFileSync(socialCached, join(DIST, 'assets', 'img', socialName));
 

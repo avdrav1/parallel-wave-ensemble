@@ -93,14 +93,14 @@ The section stays hidden while the switch is off. The audio file loads only when
 
 ## Photos
 
-The originals live in `content/photos/`, stripped of metadata. `tools/build.mjs` grades and resizes each one into `dist/assets/img/photos/` as WebP at 640, 1024 and up to 1600 px wide, and writes the link-sharing image (`social-preview-<hash>.jpg`, 1200×630, cropped from the top) from the About photo. It applies one muted, warm grade so the photos read as a set, adds light grain to the ensemble shots, and strips all metadata, including any GPS location. The settings are `GRADE` and `SLOTS` near the top of the script. Output file names include a hash of the photo, so a replaced photo is never served from an old cache.
+The originals live in `content/photos/`, stripped of metadata. `tools/build.mjs` grades and resizes each one into `dist/assets/img/photos/` as WebP at 640, 1024 and up to 1600 px wide, and writes the link-sharing image (`social-preview-<hash>.jpg`, 1200×630, cropped from the top) from the Booking photo. It applies one muted, warm grade so the photos read as a set, adds light grain to the ensemble shots, and strips all metadata, including any GPS location. The settings are `GRADE` and `SLOTS` near the top of the script. Output file names include a hash of the photo, so a replaced photo is never served from an old cache.
 
 | Slot | Photo now | Where it appears |
 | --- | --- | --- |
 | Hero | `listening` (rooftop, eyes down) | Side by side at 1280 px and wider, a wide band above the text on smaller screens |
-| About | `rooftop` (percussionist facing the room) | About section and social preview |
+| About | `arriving` (the three of you with a wheelbarrow of instruments) | About section |
 | Interlude | `lake` | Full width before Booking (decorative) |
-| Booking | `arriving` (the three of you with a wheelbarrow of instruments) | Beside the booking text on wide screens, under it on phones |
+| Booking | `rooftop` (percussionist facing the room) | Beside the booking text on wide screens, under it on phones, and the social preview |
 | Mailing list | `winter` (the three of you) | Mailing-list section |
 
 ## Graphic score
