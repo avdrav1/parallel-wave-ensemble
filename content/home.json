@@ -22,12 +22,59 @@
   },
   "musicians": {
     "heading": "The musicians",
-    "people": []
+    "people": [
+      {
+        "name": "Cellist’s name",
+        "instrument": "Cello",
+        "bio": "Placeholder bio. A couple of sentences about where this musician comes from, what they play and what draws them to improvised music.\n\nA second short paragraph about other projects, teaching, or anything else worth knowing.",
+        "photo": "",
+        "photoAlt": ""
+      },
+      {
+        "name": "Violinist’s name",
+        "instrument": "Violin",
+        "bio": "Placeholder bio. A couple of sentences about where this musician comes from, what they play and what draws them to improvised music.\n\nA second short paragraph about other projects, teaching, or anything else worth knowing.",
+        "photo": "",
+        "photoAlt": ""
+      },
+      {
+        "name": "Percussionist’s name",
+        "instrument": "Percussion",
+        "bio": "Placeholder bio. A couple of sentences about where this musician comes from, what they play and what draws them to improvised music.\n\nA second short paragraph about other projects, teaching, or anything else worth knowing.",
+        "photo": "",
+        "photoAlt": ""
+      }
+    ]
   },
   "events": {
     "heading": "Gatherings",
     "upcomingEmpty": "No dates announced right now.",
-    "items": []
+    "items": [
+      {
+        "title": "Placeholder upcoming event",
+        "date": "2027-03-14",
+        "time": "7 pm",
+        "venue": "Venue name",
+        "location": "Town",
+        "note": "Placeholder note: a sentence or two about what to expect at this gathering.",
+        "link": "",
+        "linkLabel": "",
+        "audio": "",
+        "audioTitle": ""
+      },
+      {
+        "title": "Placeholder previous event",
+        "date": "2026-07-12",
+        "time": "",
+        "venue": "Venue name",
+        "location": "Town",
+        "note": "Placeholder note about a past performance. A music sample can be attached here.",
+        "link": "",
+        "linkLabel": "",
+        "audio": "",
+        "audioTitle": ""
+      }
+    ]
   },
   "excerpt": {
     "heading": "A moment from a performance",
