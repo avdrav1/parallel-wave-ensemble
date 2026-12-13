@@ -6,15 +6,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{meta.title}}</title>
   <meta name="description" content="{{meta.description}}">
+  <link rel="canonical" href="{{site url}}/">
   <meta name="theme-color" content="#F5F2EB">
   <script src="assets/js/compose.js"></script>
 
   <!-- Social preview -->
   <meta property="og:type" content="website">
+  <meta property="og:url" content="{{site url}}/">
   <meta property="og:site_name" content="Parallel Wave Ensemble">
   <meta property="og:title" content="{{meta.shareTitle}}">
   <meta property="og:description" content="{{meta.shareDescription}}">
-  <meta property="og:image" content="https://parallelwaveensemble.com/assets/img/{{social image}}">
+  <meta property="og:image" content="{{site url}}/assets/img/{{social image}}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{{booking.photoAlt}}">
@@ -25,6 +27,7 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <script type="module" src="assets/js/main.js"></script>
+  {{block structuredData}}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>

@@ -19,6 +19,10 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
 const CACHE = join(ROOT, '.cache', 'photos');
 
+// The site's public address, without a trailing slash. Used for the canonical
+// link, link previews, the sitemap and the structured data.
+const SITE_URL = 'https://parallelwaveensemble.com';
+
 // --- Content ---------------------------------------------------------------
 
 const errors = [];
@@ -393,6 +397,7 @@ function render(template) {
         case 'paragraphs': return paragraphs(get(path), indent);
         case 'photo': return photoTag(path, indent);
         case 'social': return socialName;
+        case 'site': return SITE_URL;
         case 'block': return blocks[path];
         case 'caption': return text(get(path)) ? `\n${indent}<figcaption>${esc(text(get(path)))}</figcaption>` : '';
         case 'sections': return get(path).map((s) =>
@@ -403,11 +408,57 @@ function render(template) {
   }).join('\n');
 }
 
-for (const page of ['index.html', 'privacy.html']) {
+// What search engines read: who the band is, and each upcoming event.
+// Placeholder entries are left out, so sample content is never presented as fact.
+{
+  const real = (...values) => !values.some((v) => /^placeholder\b/i.test(v));
+  const band = { '@type': 'MusicGroup', '@id': `${SITE_URL}/#band`, name: 'Parallel Wave Ensemble', url: `${SITE_URL}/` };
+  const today = new Date().toISOString().slice(0, 10);
+  const graph = [
+    {
+      ...band,
+      description: text(get('meta.description')),
+      image: `${SITE_URL}/assets/img/${socialName}`,
+      genre: 'Improvised music',
+      ...(contactEmail && { email: contactEmail }),
+      ...(social.length && { sameAs: social.map((s) => s.url) }),
+      member: musicians.filter((m) => real(m.bio) && !/’s name$/.test(m.name)).map((m) => ({
+        '@type': 'OrganizationRole',
+        ...(m.instrument && { roleName: m.instrument }),
+        member: { '@type': 'Person', name: m.name },
+      })),
+    },
+    ...events.filter((e) => e.date >= today && real(e.title, e.note) && (e.venue || e.location)).map((e) => ({
+      '@type': 'MusicEvent',
+      name: e.title,
+      startDate: e.date,
+      eventStatus: 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      location: { '@type': 'Place', name: e.venue || e.location, ...(e.location && { address: e.location }) },
+      ...(e.note && { description: e.note }),
+      url: e.link || `${SITE_URL}/#events`,
+      performer: { '@id': band['@id'] },
+    })),
+  ];
+  if (!graph[0].member.length) delete graph[0].member;
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).replace(/</g, '\\u003c');
+  blocks.structuredData = `<script type="application/ld+json">\n${json}\n  </script>`;
+}
+
+for (const page of ['index.html', 'privacy.html', '404.html']) {
   const html = render(page);
   if (/\{\{/.test(html)) throw new Error(`${page}: a placeholder was left unfilled`);
   writeFileSync(join(DIST, page), html);
 }
+
+// For search engines: every page may be read, and these are the pages.
+writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${SITE_URL}/</loc></url>
+  <url><loc>${SITE_URL}/privacy.html</loc></url>
+</urlset>
+`);
 
 // Settings the page's scripts read (footer links).
 writeFileSync(join(DIST, 'assets', 'js', 'site-content.js'),

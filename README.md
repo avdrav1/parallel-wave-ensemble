@@ -75,6 +75,12 @@ Until an endpoint is set, each form tells visitors that it isn't connected yet. 
 
 Booking and newsletter submissions stay separate. Sending an inquiry never subscribes anyone.
 
+## Search engines
+
+`tools/build.mjs` writes what search engines read, using `SITE_URL` near the top of the script: a canonical link on each page, `robots.txt`, `sitemap.xml`, and structured data on the home page describing the band and each upcoming event that has a venue or town. Musicians and events still holding placeholder text are left out of the structured data. `templates/404.html` is the page shown for an address that doesn't exist.
+
+If the domain changes, change `SITE_URL`.
+
 ## Adding recordings
 
 Only add a recording after everyone in it has agreed it can be published. In Pages CMS, open **Site and links → Recordings**, add each one (audio file, title and an optional credit), and turn on **Show the recordings on the page**. Each recording gets its own player, in the order listed. The section heading and note are under **Home page → Recording section**.
