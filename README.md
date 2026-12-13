@@ -35,7 +35,7 @@ Edit `templates/` for markup and `content/` for words, then rebuild. The page ha
 
 ## Deploy
 
-Every push to `main`, including every save from Pages CMS, builds the site and publishes it to GitHub Pages at https://avdrav1.github.io/parallel-wave-ensemble/ through `.github/workflows/pages.yml`. Only the built `dist/` folder is published. If the content fails a check, the build stops and the live site stays as it was. Running the workflow by hand on another branch only checks that the site builds.
+Every push to `main`, including every save from Pages CMS, builds the site and publishes it to GitHub Pages at https://parallelwaveensemble.com/ through `.github/workflows/pages.yml`. Only the built `dist/` folder is published. If the content fails a check, the build stops and the live site stays as it was. Running the workflow by hand on another branch only checks that the site builds.
 
 `.github/workflows/clean-photos.yml` strips metadata from newly uploaded photos in `content/photos/` and commits the cleaned files back.
 
