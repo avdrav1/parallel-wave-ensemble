@@ -49,17 +49,12 @@ safely('composed', () => {
 
 safely('forms', () => import('./forms.js').then((m) => m.initForms(config)));
 
-safely('excerpt', () => {
-  const section = document.querySelector('[data-excerpt]');
-  if (section && config.excerpt?.src) return import('./excerpt.js').then((m) => m.initExcerpt(section, config.excerpt));
-});
-
-// Recordings attached to events. Each is its own player; starting one pauses the others.
+// Recordings, in the Listen section and under events. Each is its own player; starting one pauses the others.
 safely('samples', () => {
   const samples = [...document.querySelectorAll('[data-sample]')];
   if (!samples.length) return;
   return import('./excerpt.js').then((m) => samples.forEach((el, i) =>
-    m.initExcerpt(el, { src: el.dataset.src, title: el.dataset.title }, { id: `sample-${i}`, event: 'event_sample_played' })));
+    m.initExcerpt(el, { src: el.dataset.src, title: el.dataset.title, credit: el.dataset.credit }, { id: `sample-${i}`, event: el.dataset.event || 'event_sample_played' })));
 });
 
 // Events are sorted when the site is built. Sort them again by the visitor's

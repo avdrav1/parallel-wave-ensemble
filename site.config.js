@@ -2,7 +2,7 @@
  * Parallel Wave Ensemble: technical site settings.
  *
  * The band's own content (page words, photos, contact email, social links and
- * the excerpt recording) lives in content/ and is edited in Pages CMS.
+ * the recordings) lives in content/ and is edited in Pages CMS.
  * tools/build.mjs turns content/site.json into assets/js/site-content.js,
  * which this file reads. What's left here is wiring: form destinations,
  * instrument sound and analytics.
@@ -36,9 +36,6 @@ export default {
     format: 'json',
     requiresConfirmation: true, // changes the success message to "check your inbox"
   },
-
-  // Optional live excerpt, from content/site.json (null while it's turned off).
-  excerpt: content.excerpt,
 
   // The playable bowls in the hero. Prototype tuning — review with the band.
   instrument: {

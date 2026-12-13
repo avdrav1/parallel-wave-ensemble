@@ -95,12 +95,18 @@ function mediaPath(value, folder, what) {
   return rel;
 }
 
-let excerpt = null;
+// The Recording section: any number of recordings, each with its own player.
+const excerpts = [];
 if (site.excerpt?.enabled) {
-  const audio = mediaPath(site.excerpt.audio, 'content/audio', 'excerpt recording');
-  if (!text(site.excerpt.title)) fail('the excerpt is turned on but has no title');
-  if (!text(get('excerpt.heading'))) fail('the excerpt is turned on but excerpt.heading is empty');
-  if (audio) excerpt = { src: audio, title: text(site.excerpt.title), credit: text(site.excerpt.credit) };
+  const given = Array.isArray(site.excerpt.recordings) ? site.excerpt.recordings : [];
+  if (!given.length) fail('the recordings are turned on but none has been added');
+  if (!text(get('excerpt.heading'))) fail('the recordings are turned on but excerpt.heading is empty');
+  for (const [i, rec] of given.entries()) {
+    const what = `recording ${i + 1}`;
+    if (!text(rec?.title)) fail(`${what} has no title`);
+    const src = mediaPath(rec?.audio, 'content/audio', what);
+    if (src && text(rec?.title)) excerpts.push({ src, title: text(rec.title), credit: text(rec.credit) });
+  }
 }
 
 // Musicians and events are lists the band fills in. Each section appears on
@@ -249,7 +255,7 @@ const socialCached = socialPreview(SLOTS.booking);
 const socialName = `social-preview-${createHash('sha256').update(readFileSync(socialCached)).digest('hex').slice(0, 10)}.jpg`;
 copyFileSync(socialCached, join(DIST, 'assets', 'img', socialName));
 
-for (const src of new Set([excerpt?.src, ...events.flatMap((e) => e.recordings.map((r) => r.src))].filter(Boolean))) {
+for (const src of new Set([...excerpts.map((r) => r.src), ...events.flatMap((e) => e.recordings.map((r) => r.src))].filter(Boolean))) {
   mkdirSync(join(DIST, dirname(src)), { recursive: true });
   copyFileSync(join(ROOT, src), join(DIST, src));
 }
@@ -271,7 +277,36 @@ function photoTag(name, indent) {
 
 // Whole sections written here rather than in the template, because they are
 // lists and disappear when empty.
-const blocks = { musicians: '', events: '', navEvents: '' };
+const blocks = { musicians: '', excerpt: '', events: '', navEvents: '' };
+
+// One player. `indent` is the leading space of its first line.
+const playerTag = (r, indent, event) => `${indent}<div class="sample" data-sample data-src="${esc(r.src)}" data-title="${esc(r.title)}"${r.credit ? ` data-credit="${esc(r.credit)}"` : ''}${event ? ` data-event="${event}"` : ''} hidden>
+${indent}  <div class="player">
+${indent}    <button type="button" class="player__toggle" data-excerpt-toggle>
+${indent}      <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-play"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+${indent}      <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-pause"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+${indent}    </button>
+${indent}    <div class="player__body">
+${indent}      <p class="player__title" data-excerpt-title></p>
+${indent}      <div class="player__timeline">
+${indent}        <input type="range" min="0" max="100" step="0.1" value="0" data-excerpt-seek disabled>
+${indent}        <span class="player__time" data-excerpt-time>0:00</span>
+${indent}      </div>
+${indent}      <p class="player__credit" data-excerpt-credit></p>
+${indent}    </div>
+${indent}  </div>
+${indent}  <p class="player__error" role="status" data-excerpt-status></p>
+${indent}</div>
+${indent}<noscript><p class="event__link"><a class="text-link" href="${esc(r.src)}">Listen: ${esc(r.title)}</a></p></noscript>`;
+
+if (excerpts.length) {
+  const note = text(get('excerpt.note'));
+  blocks.excerpt = `<!-- Recordings: shown only when content/site.json turns them on. -->
+    <section id="listen" class="section excerpt" aria-labelledby="excerpt-heading">
+      <h2 id="excerpt-heading">${esc(text(get('excerpt.heading')))}</h2>${note ? `\n      <p class="excerpt__note">${esc(note)}</p>` : ''}
+${excerpts.map((r) => playerTag(r, '      ', 'excerpt_played')).join('\n')}
+    </section>`;
+}
 
 // The instrument's line from the graphic score, when the instrument is one of ours.
 const scoreMark = (instrument) => {
@@ -310,24 +345,7 @@ if (events.length) {
       `              <p class="event__where">${where.map(esc).join(' · ')}</p>`,
       e.note && `              <p class="event__note">${esc(e.note)}</p>`,
       e.link && `              <p class="event__link"><a class="text-link" href="${esc(e.link)}" rel="noopener">${esc(e.linkLabel)}</a></p>`,
-      ...e.recordings.map((r) => `              <div class="sample" data-sample data-src="${esc(r.src)}" data-title="${esc(r.title)}" hidden>
-                <div class="player">
-                  <button type="button" class="player__toggle" data-excerpt-toggle>
-                    <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-play"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-                    <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-pause"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
-                  </button>
-                  <div class="player__body">
-                    <p class="player__title" data-excerpt-title></p>
-                    <div class="player__timeline">
-                      <input type="range" min="0" max="100" step="0.1" value="0" data-excerpt-seek disabled>
-                      <span class="player__time" data-excerpt-time>0:00</span>
-                    </div>
-                    <p class="player__credit" data-excerpt-credit></p>
-                  </div>
-                </div>
-                <p class="player__error" role="status" data-excerpt-status></p>
-              </div>
-              <noscript><p class="event__link"><a class="text-link" href="${esc(r.src)}">Listen: ${esc(r.title)}</a></p></noscript>`),
+      ...e.recordings.map((r) => playerTag(r, '              ')),
       '            </div>',
       '          </li>',
     ].filter(Boolean).join('\n');
@@ -391,8 +409,8 @@ for (const page of ['index.html', 'privacy.html']) {
   writeFileSync(join(DIST, page), html);
 }
 
-// Settings the page's scripts read (footer links, the excerpt player).
+// Settings the page's scripts read (footer links).
 writeFileSync(join(DIST, 'assets', 'js', 'site-content.js'),
-  `// Generated by tools/build.mjs from content/site.json.\nexport default ${JSON.stringify({ contactEmail, social, excerpt }, null, 2)};\n`);
+  `// Generated by tools/build.mjs from content/site.json.\nexport default ${JSON.stringify({ contactEmail, social }, null, 2)};\n`);
 
-console.log(`Built dist/ (${Object.keys(photos).length} photos, excerpt ${excerpt ? 'on' : 'off'}).`);
+console.log(`Built dist/ (${Object.keys(photos).length} photos, ${excerpts.length} recordings in Listen).`);

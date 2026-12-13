@@ -107,26 +107,7 @@
 
     {{block musicians}}
 
-    <!-- Optional live excerpt: shown only when content/site.json turns the excerpt on. -->
-    <section id="listen" class="section excerpt" aria-labelledby="excerpt-heading" data-excerpt hidden>
-      <h2 id="excerpt-heading">{{excerpt.heading}}</h2>
-      <p class="excerpt__note">{{excerpt.note}}</p>
-      <div class="player">
-        <button type="button" class="player__toggle" data-excerpt-toggle aria-label="Play excerpt">
-          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-play"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-pause"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
-        </button>
-        <div class="player__body">
-          <p class="player__title" data-excerpt-title></p>
-          <div class="player__timeline">
-            <input type="range" min="0" max="100" step="0.1" value="0" data-excerpt-seek aria-label="Seek" disabled>
-            <span class="player__time" data-excerpt-time>0:00</span>
-          </div>
-          <p class="player__credit" data-excerpt-credit></p>
-        </div>
-      </div>
-      <p class="player__error" role="status" data-excerpt-status></p>
-    </section>
+    {{block excerpt}}
 
     {{block events}}
 

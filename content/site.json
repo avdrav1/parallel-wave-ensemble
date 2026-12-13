@@ -2,9 +2,28 @@
   "contactEmail": "",
   "social": [],
   "excerpt": {
-    "enabled": false,
-    "audio": "",
-    "title": "",
-    "credit": ""
+    "enabled": true,
+    "recordings": [
+      {
+        "audio": "content/audio/following-the-thread.m4a",
+        "title": "Following the thread",
+        "credit": ""
+      },
+      {
+        "audio": "content/audio/swimming-between-docks.m4a",
+        "title": "Swimming between docks",
+        "credit": ""
+      },
+      {
+        "audio": "content/audio/the-urge-of-the-seed.m4a",
+        "title": "The urge of the seed",
+        "credit": ""
+      },
+      {
+        "audio": "content/audio/late-evening-song.m4a",
+        "title": "Late evening song",
+        "credit": "Violin"
+      }
+    ]
   }
 }

@@ -61,7 +61,7 @@ The editing screen is defined in `.pages.yml`. If you add a field there, use it 
 | Sound synthesis | `assets/js/instrument/audio-engine.js` |
 | Bowl input, visuals, mute/volume, interruptions | `assets/js/instrument/instrument.js` |
 | Forms | `assets/js/forms.js` |
-| Optional live excerpt | `assets/js/excerpt.js` |
+| Recording players | `assets/js/excerpt.js` |
 | "One sound source at a time" coordination | `assets/js/sound-bus.js` |
 
 Each feature starts independently from `assets/js/main.js`, so if the instrument fails, navigation, booking and signup still work.
@@ -75,11 +75,11 @@ Until an endpoint is set, each form tells visitors that it isn't connected yet. 
 
 Booking and newsletter submissions stay separate. Sending an inquiry never subscribes anyone.
 
-## Adding the live excerpt
+## Adding recordings
 
-Only add it after the band approves an excerpt and confirms it can be published. In Pages CMS, open **Site and links → Recording**, upload the audio file, give it a title and a credit, and turn on **Show the recording on the page**. The section heading and note are under **Home page → Recording section**.
+Only add a recording after everyone in it has agreed it can be published. In Pages CMS, open **Site and links → Recordings**, add each one (audio file, title and an optional credit), and turn on **Show the recordings on the page**. Each recording gets its own player, in the order listed. The section heading and note are under **Home page → Recording section**.
 
-The section stays hidden while the switch is off. The audio file loads only when someone presses play.
+The section stays hidden while the switch is off. An audio file loads only when someone presses play, and starting one player pauses the others.
 
 ## The instrument
 

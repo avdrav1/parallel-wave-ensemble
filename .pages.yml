@@ -100,7 +100,7 @@ content:
       - name: excerpt
         label: Recording section
         type: object
-        description: "Shown only when the recording is turned on under Site and links."
+        description: "Shown only when the recordings are turned on under Site and links."
         fields:
           - { name: heading, label: Heading, type: string, options: { maxlength: 80 } }
           - { name: note, label: Note, type: string, options: { maxlength: 200 } }
@@ -150,13 +150,22 @@ content:
           - { name: label, label: Name, type: string, required: true, description: "e.g. Instagram" }
           - { name: url, label: Web address, type: string, required: true, pattern: { regex: "^https?://", message: "Start with https://" } }
       - name: excerpt
-        label: Recording
+        label: Recordings
         type: object
         fields:
-          - { name: enabled, label: Show the recording on the page, type: boolean, default: false }
-          - { name: audio, label: Audio file, type: file, options: { media: audio }, description: "MP3 or M4A, a few minutes at most. Only upload a recording everyone in it has agreed to publish." }
-          - { name: title, label: Title, type: string, options: { maxlength: 80 } }
-          - { name: credit, label: Credit, type: string, options: { maxlength: 120 }, description: "e.g. Recorded at the Old Mill, March 2026" }
+          - { name: enabled, label: Show the recordings on the page, type: boolean, default: false }
+          - name: recordings
+            label: Recordings
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            description: "Each gets its own player, in this order. Only upload a recording everyone in it has agreed to publish."
+            fields:
+              - { name: audio, label: Audio file, type: file, required: true, options: { media: audio }, description: "MP3 or M4A, a few minutes at most." }
+              - { name: title, label: Title, type: string, required: true, options: { maxlength: 80 } }
+              - { name: credit, label: Credit, type: string, options: { maxlength: 120 }, description: "Optional, e.g. Recorded at the Old Mill, March 2026" }
 
   - name: privacy
     label: Privacy page
