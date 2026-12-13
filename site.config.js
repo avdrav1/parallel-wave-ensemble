@@ -25,7 +25,7 @@ export default {
   // only when the inquiry has been accepted. Until it is set, the form says
   // honestly that it isn't connected and never shows a success message.
   booking: {
-    endpoint: '',
+    endpoint: 'https://formspree.io/f/meakglgd',
     format: 'json', // 'json' or 'form' (URL-encoded)
   },
 
