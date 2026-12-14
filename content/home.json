@@ -64,7 +64,7 @@
   },
   "excerpt": {
     "heading": "A few moments of music",
-    "note": "Short excerpts from past improvisations. Every performance is different."
+    "note": "Short excerpts from past improvisational event. "
   },
   "interlude": {
     "photo": "content/photos/lake.jpg"
@@ -77,14 +77,14 @@
     "photoAlt": "The ensemble performing outdoors on a rooftop: cello, a cluster of hand drums with the percussionist smiling toward the listeners, and violin."
   },
   "newsletter": {
-    "heading": "Hear about the next gathering.",
+    "heading": "Hear about our next gathering.",
     "intro": "Occasional notes about performances and new music.",
     "photo": "content/photos/winter.jpg",
-    "photoAlt": "The three members of the ensemble smiling together outdoors on a snowy farm at sunset."
+    "photoAlt": "Members of the ensemble smiling together outdoors on a snowy farm at sunset."
   },
   "meta": {
     "title": "Parallel Wave Ensemble: cello, violin and percussion in Philadelphia",
-    "description": "An ethereal, improvised musical experience for cello, violin and percussion, shaped by the people in the room. Based in Philadelphia. Book Parallel Wave Ensemble for your gathering.",
+    "description": "An ethereal, improvised musical experience for cello, violin, percussion, and voice shaped by the people in the room. Based in Philadelphia. Book Parallel Wave Ensemble for your gathering.",
     "shareTitle": "Parallel Wave Ensemble: music that only happens once",
     "shareDescription": "An ethereal, improvised musical experience for cello, violin and percussion, shaped by the people in the room."
   }
