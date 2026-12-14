@@ -45,12 +45,13 @@
     "upcomingEmpty": "No dates announced right now.",
     "items": [
       {
-        "title": "Placeholder upcoming event",
-        "date": "2027-03-14",
-        "time": "7 pm",
-        "venue": "Venue name",
-        "location": "Town",
-        "note": "Placeholder note: a sentence or two about what to expect at this gathering."
+        "title": "The Threat",
+        "date": "2026-12-19",
+        "time": "2-4 pm",
+        "venue": "Parkway Central Library",
+        "location": "Philadelphia, PA",
+        "note": "This free event on Dec 19 from 2:00 to 4:00 p.m is a beautiful art installation that travels around the city of Philadelphia called the thread.  It is a rotary phone that people are invited to use to call lost loved ones/people you can no longer reach. Our Ensemble will play into existence messages of grief provided by the people who are in attendance.",
+        "link": "https://www.thethreadphilly.org/"
       },
       {
         "title": "Placeholder previous event",
