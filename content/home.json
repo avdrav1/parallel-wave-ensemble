@@ -17,9 +17,11 @@
     "heading": "The musicians",
     "people": [
       {
-        "name": "Cellist’s name",
-        "instrument": "Cello",
-        "bio": "Placeholder bio. A couple of sentences about where this musician comes from, what they play and what draws them to improvised music.\n\nA second short paragraph about other projects, teaching, or anything else worth knowing."
+        "name": "Olen Adri",
+        "instrument": "Cello, voice, piano",
+        "bio": "Olen is a long time creator of art and music. He is devoted to deep listening to the self, and the interplay between the inner and outer worlds that impact  our lives. Olen has studied piano, cello, music improvisation, and ceramics.  He has a studio in his home where he offers private art and music lessons currently.  He has recently embraced on a new path towards becoming a music and creative arts therapist, and he will be opening these offers in his studio in the upcoming year! ",
+        "photo": "content/photos/1000017767.jpg",
+        "photoAlt": "Olen pausing for a moment of sunshine during practice at the farm. "
       },
       {
         "name": "Frances Crowhill Miller",
