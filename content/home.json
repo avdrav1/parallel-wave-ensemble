@@ -45,7 +45,7 @@
     "upcomingEmpty": "No dates announced right now.",
     "items": [
       {
-        "title": "The Thread",
+        "title": "Parkway Central Library-The Thread ",
         "date": "2026-12-19",
         "time": "2-4 pm",
         "venue": "Parkway Central Library",
@@ -54,11 +54,12 @@
         "link": "https://www.thethreadphilly.org/"
       },
       {
-        "title": "Placeholder previous event",
-        "date": "2026-07-12",
-        "venue": "Venue name",
-        "location": "Town",
-        "note": "Placeholder note about a past performance. Recordings from the gathering can be added here."
+        "title": "Good Grief Film Project",
+        "date": "2024-11-16",
+        "venue": "PhilaMOCA",
+        "location": "Philadelphia, PA",
+        "note": "This project connected 8 Philly poets with 8 SiFT filmmakers to produce short films from their poems of grief. Parallel Wave Ensemble improvised musical pieces in response to lines from the poems, which where then woven into this film showing event. ",
+        "link": "https://siftmedia215.org/good-grief-poetry-film-project/"
       }
     ]
   },
