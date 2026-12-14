@@ -32,8 +32,8 @@ export default {
   // Mailing list. Use a provider (or proxy) that sends a confirmation email
   // and supports unsubscribe. Never subscribe booking-form senders.
   newsletter: {
-    endpoint: '',
-    format: 'json',
+    endpoint: 'https://buttondown.com/api/emails/embed-subscribe/pwe',
+    format: 'form',
     requiresConfirmation: true, // changes the success message to "check your inbox"
   },
 
