@@ -420,6 +420,7 @@ function render(template) {
       description: text(get('meta.description')),
       image: `${SITE_URL}/assets/img/${socialName}`,
       genre: 'Improvised music',
+      ...(text(site.basedIn) && { location: { '@type': 'Place', address: text(site.basedIn) } }),
       ...(contactEmail && { email: contactEmail }),
       ...(social.length && { sameAs: social.map((s) => s.url) }),
       member: musicians.filter((m) => real(m.bio) && !/’s name$/.test(m.name)).map((m) => ({

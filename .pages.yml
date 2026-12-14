@@ -142,6 +142,7 @@ content:
     format: json
     fields:
       - { name: contactEmail, label: Contact email, type: string, description: "Shown in the footer, and offered when a form can't send. Leave empty to hide it." }
+      - { name: basedIn, label: Based in, type: string, options: { maxlength: 80 }, description: "e.g. Philadelphia, PA. Not shown on the page; it tells search engines where you are. To change what visitors read, edit the Booking text and the search description on the Home page." }
       - name: social
         label: Social links
         type: object
