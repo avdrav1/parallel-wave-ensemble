@@ -11,8 +11,7 @@
     "heading": "Every room changes the music.",
     "text": "Cello, violin, and percussion meet in a performance that takes shape as it unfolds. We listen to one another and to the people gathered with us, allowing the music to move with the moment.\n\nEach performance is an invitation to slow down, listen closely, and share something that will never happen in quite the same way again.",
     "photo": "content/photos/arriving.jpg",
-    "photoAlt": "On our way to practice music in the yurt on Frances's farm! ",
-    "photoCredit": "On our way to practice music in the yurt on Frances's farm! "
+    "photoAlt": "On our way to practice music in the yurt on Frances's farm! "
   },
   "musicians": {
     "heading": "The musicians",
@@ -100,7 +99,7 @@
   },
   "excerpt": {
     "heading": "A few moments of music",
-    "note": "Short excerpts from past improvisational event. "
+    "note": "Short excerpts from past improvisational events. "
   },
   "interlude": {
     "photo": "content/photos/lake.jpg"
