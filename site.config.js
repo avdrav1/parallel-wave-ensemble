@@ -33,7 +33,10 @@ export default {
   // and supports unsubscribe. Never subscribe booking-form senders.
   newsletter: {
     endpoint: 'https://buttondown.com/api/emails/embed-subscribe/pwe',
-    format: 'form',
+    // 'page' posts the form to the provider in a new tab. Buttondown asks each
+    // visitor to verify they're a person on its own page, so a background
+    // request ('json' or 'form') is refused.
+    format: 'page',
     requiresConfirmation: true, // changes the success message to "check your inbox"
   },
 

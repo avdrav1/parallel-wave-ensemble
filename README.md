@@ -71,7 +71,7 @@ Each feature starts independently from `assets/js/main.js`, so if the instrument
 Until an endpoint is set, each form tells visitors that it isn't connected yet. It never shows a false success.
 
 - **Booking:** set `booking.endpoint` to a URL that accepts a POST and returns a 2xx status only after it accepts the inquiry. Examples: Formspree, Basin, or your own serverless function. The site sends JSON (`name`, `email`, `when`, `location`, `message`, `_gotcha`). Set `format: 'form'` if the service wants URL-encoded data instead. `_gotcha` is a honeypot field; let the service reject submissions where it isn't empty.
-- **Mailing list:** set `newsletter.endpoint` to a provider or proxy that sends a confirmation email and supports unsubscribing. Keep any API keys on the server. A small serverless function in front of the provider is the usual approach. The endpoint has to allow cross-origin requests from the site. If confirmation isn't required, set `requiresConfirmation: false`.
+- **Mailing list:** set `newsletter.endpoint` to a provider or proxy that sends a confirmation email and supports unsubscribing. Keep any API keys on the server. A small serverless function in front of the provider is the usual approach. The endpoint has to allow cross-origin requests from the site. If confirmation isn't required, set `requiresConfirmation: false`. The list is on Buttondown, which asks each visitor to verify they're a person on its own page, so `format` is `'page'`: the form opens Buttondown in a new tab to finish signing up, and the site says so instead of showing a success message.
 
 Booking and newsletter submissions stay separate. Sending an inquiry never subscribes anyone.
 

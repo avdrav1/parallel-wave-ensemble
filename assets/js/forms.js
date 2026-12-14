@@ -46,6 +46,7 @@ export function initForms(config) {
       retryLabel: 'Try again',
       notConnected: 'The mailing list isn’t connected yet, so this form can’t sign you up. Nothing was submitted.',
       failure: 'We couldn’t add you to the list. Please try again.',
+      handedOver: 'Your signup continues in the tab that just opened. After that, check your inbox for an email to confirm.',
       success: () =>
         confirm
           ? { heading: 'Almost there.', body: 'Please check your inbox and confirm your subscription.' }
@@ -86,6 +87,18 @@ function setUp(form, options) {
     const service = options.service ?? {};
     if (!service.endpoint) {
       setStatus(status, 'error', `<p>${options.notConnected}${contactLine(options.contactEmail)}</p>`);
+      return;
+    }
+
+    // Some providers check the visitor is a person on their own page. Hand the
+    // form to them in a new tab, and say so rather than claiming it worked.
+    if (service.format === 'page') {
+      if (form.querySelector('[name="_gotcha"]')?.value) return;
+      form.action = service.endpoint;
+      form.method = 'post';
+      form.target = '_blank';
+      form.submit();
+      setStatus(status, '', `<p>${options.handedOver}</p>`);
       return;
     }
 
