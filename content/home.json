@@ -1,10 +1,4 @@
 {
-  "meta": {
-    "title": "Parallel Wave Ensemble: cello, violin and percussion in Philadelphia",
-    "description": "An ethereal, improvised musical experience for cello, violin and percussion, shaped by the people in the room. Based in Philadelphia. Book Parallel Wave Ensemble for your gathering.",
-    "shareTitle": "Parallel Wave Ensemble: music that only happens once",
-    "shareDescription": "An ethereal, improvised musical experience for cello, violin and percussion, shaped by the people in the room."
-  },
   "hero": {
     "title": "Music that only happens once.",
     "lede": "An ethereal, improvised musical experience for cello, violin, and percussion, shaped by the people in the room.",
@@ -17,8 +11,7 @@
     "heading": "Every room changes the music.",
     "text": "Cello, violin, and percussion meet in a performance that takes shape as it unfolds. We listen to one another and to the people gathered with us, allowing the music to move with the moment.\n\nEach performance is an invitation to slow down, listen closely, and share something that will never happen in quite the same way again.",
     "photo": "content/photos/arriving.jpg",
-    "photoAlt": "The three members of the ensemble smiling on a grassy hillside under a wide summer sky, on their way to play: a cello case on one back, a violin case in hand, and a big drum riding in a wheelbarrow.",
-    "photoCredit": ""
+    "photoAlt": "On our way to practice music in the yurt on Frances's farm! "
   },
   "musicians": {
     "heading": "The musicians",
@@ -26,23 +19,19 @@
       {
         "name": "Cellist’s name",
         "instrument": "Cello",
-        "bio": "Placeholder bio. A couple of sentences about where this musician comes from, what they play and what draws them to improvised music.\n\nA second short paragraph about other projects, teaching, or anything else worth knowing.",
-        "photo": "",
-        "photoAlt": ""
+        "bio": "Placeholder bio. A couple of sentences about where this musician comes from, what they play and what draws them to improvised music.\n\nA second short paragraph about other projects, teaching, or anything else worth knowing."
       },
       {
         "name": "Frances Crowhill Miller",
-        "instrument": "Violin",
-        "bio": "Frances is an improvisational musician, singer-songwriter, facilitator and composer who enjoys working across artistic discipline; inter-weaving story, words and intention with sound. Frances studied arts-based peacebuilding at the Center for Justice and Peace Graduate Program and community music facilitation through Music for People. She has released a number of CD’s and one movie soundtrack. She recorded and performed with Grammy-Award winning cellist David Darling and studied a variety of violin/fiddle traditions including Cajun/Creole music and North Indian classical music with Humayun Khan. Frances performs with various groups, teaches lessons through Music For Everyone and facilitates community based improvisational music events. She believes in the power of music to restore balance in both individuals and community, as well as to connect us with the earth, each other and the core of our lives. She lives in Lancaster County at Fiddle Creek Farm where she is developing a vision to create a nature-based creative arts hub.",
-        "photo": "",
-        "photoAlt": ""
+        "instrument": "Violin, voice, cello",
+        "bio": "Frances is an improvisational musician, singer-songwriter, facilitator and composer. She works by inter-weaving story, words and intention with sound. Frances studied arts-based peacebuilding at the Center for Justice and Peace Graduate Program, community music facilitation through Music for People, violin and fiddle traditions including classical, Cajun, Creole, and North Indian classical music since she was a young girl. She currently performs, teaches, and facilitates community based improvisational music events. She believes in the power of music to restore balance in both individuals and community, as well as to connect us with the earth, each other and the core of our lives. She lives in Lancaster County at Fiddle Creek Farm where she is developing a vision to create a nature-based creative arts hub.",
+        "photo": "content/photos/e7742d07-8144-45c4-a68d-00a58de65f3e-1-all-6794.jpg",
+        "photoAlt": "Frances facilitating musical play during an improvisational event. "
       },
       {
-        "name": "Percussionist’s name",
-        "instrument": "Percussion",
-        "bio": "Placeholder bio. A couple of sentences about where this musician comes from, what they play and what draws them to improvised music.\n\nA second short paragraph about other projects, teaching, or anything else worth knowing.",
-        "photo": "",
-        "photoAlt": ""
+        "name": "Natasha Dastur ",
+        "instrument": "Percussion, voice, cello",
+        "bio": "Natasha is a long-time musician focused on percussion who has a music degree from Earlham college, and continues and with studies in her adult life.  She has been formally inspired by polyrhythms of West Africa, dance grooves of Brazilian samba, the intricate and melodious rhythms from Middle Eastern drumming, and everyday sounds nature around us. Natasha offers offers beginner percussion lessons on frame drum, djun djuns, and djembe, rhythmic tune up classes for experienced players wanting to add more rhythmic intrigue to their playing on any instrument.  "
       }
     ]
   },
@@ -56,21 +45,14 @@
         "time": "7 pm",
         "venue": "Venue name",
         "location": "Town",
-        "note": "Placeholder note: a sentence or two about what to expect at this gathering.",
-        "link": "",
-        "linkLabel": "",
-        "recordings": []
+        "note": "Placeholder note: a sentence or two about what to expect at this gathering."
       },
       {
         "title": "Placeholder previous event",
         "date": "2026-07-12",
-        "time": "",
         "venue": "Venue name",
         "location": "Town",
-        "note": "Placeholder note about a past performance. Recordings from the gathering can be added here.",
-        "link": "",
-        "linkLabel": "",
-        "recordings": []
+        "note": "Placeholder note about a past performance. Recordings from the gathering can be added here."
       }
     ]
   },
@@ -93,5 +75,11 @@
     "intro": "Occasional notes about performances and new music.",
     "photo": "content/photos/winter.jpg",
     "photoAlt": "The three members of the ensemble smiling together outdoors on a snowy farm at sunset."
+  },
+  "meta": {
+    "title": "Parallel Wave Ensemble: cello, violin and percussion in Philadelphia",
+    "description": "An ethereal, improvised musical experience for cello, violin and percussion, shaped by the people in the room. Based in Philadelphia. Book Parallel Wave Ensemble for your gathering.",
+    "shareTitle": "Parallel Wave Ensemble: music that only happens once",
+    "shareDescription": "An ethereal, improvised musical experience for cello, violin and percussion, shaped by the people in the room."
   }
 }
