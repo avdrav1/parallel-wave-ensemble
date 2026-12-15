@@ -5,7 +5,8 @@
     "bookLabel": "Book an experience",
     "aboutLabel": "Meet the music",
     "photo": "content/photos/listening.jpg",
-    "photoAlt": "The ensemble playing at the Rail Park Opening: a cellist with eyes lowered, a percussionist resting her hands on a frame drum, and a violinist leaning into her bow.  \n\nPhoto Credit: Candace McDaniel."
+    "photoAlt": "The ensemble playing at the Rail Park Opening: a cellist with eyes lowered, a percussionist resting her hands on a frame drum, and a violinist leaning into her bow.",
+    "photoCredit": "Photo: Candace McDaniel"
   },
   "about": {
     "heading": "Every event transforms the music.",

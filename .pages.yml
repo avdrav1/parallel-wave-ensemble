@@ -38,6 +38,7 @@ content:
           - { name: aboutLabel, label: Link to the About section, type: string, required: true, options: { maxlength: 30 } }
           - { name: photo, label: Photo, type: image, required: true, options: { media: photos }, description: "A wide photo of the three of you playing. It's graded and resized automatically. Turn off location on your phone before uploading (see the note below)." }
           - { name: photoAlt, label: Photo description, type: text, required: true, options: { maxlength: 300 }, description: "For people who can't see the photo: who is in it and what they're doing, in one sentence." }
+          - { name: photoCredit, label: Photo credit, type: string, options: { maxlength: 120 }, description: "Optional, e.g. Photo: Jane Smith. Shown on the corner of the photo." }
       - name: about
         label: About
         type: object

@@ -218,6 +218,12 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px;
   overflow-x: clip;
 }
 .hero__photo { margin: 0; }
+/* The photo credit sits on the photo's lower corner, so it never pushes the headline down. */
+.hero__photo figcaption {
+  position: absolute; right: .6rem; bottom: .6rem; z-index: 1;
+  padding: .15rem .6rem; border-radius: var(--radius);
+  background: rgb(45 52 52 / .72); color: #F5F2EB; font-size: .75rem; line-height: 1.5;
+}
 .hero__photo img {
   display: block; width: 100%; height: auto;
   /* Cropped from the bottom only: the standing player's head reaches the
