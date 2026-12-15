@@ -139,6 +139,20 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px;
 
 [hidden] { display: none !important; }
 
+/* The next gathering, in a bar above the header. Only the first one still to come shows. */
+.announce {
+  --focus: #B4D0DC;
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .1rem .9rem;
+  padding: .75rem var(--gutter); min-height: 44px;
+  background: var(--charcoal); color: var(--ivory);
+  text-align: center; text-decoration: none; font-size: .95rem; line-height: 1.4;
+}
+.announce:not([hidden]) ~ .announce { display: none; }
+.announce__label { font-family: var(--serif); font-style: italic; font-size: 1.2rem; }
+.announce__details { text-decoration: underline; text-decoration-color: rgb(245 242 235 / .4); }
+.announce:hover .announce__details { text-decoration-color: currentColor; }
+.announce:focus-visible { outline-offset: -5px; }
+
 /* Header ----------------------------------------------------------------- */
 
 .site-header {

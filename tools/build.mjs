@@ -281,7 +281,7 @@ function photoTag(name, indent) {
 
 // Whole sections written here rather than in the template, because they are
 // lists and disappear when empty.
-const blocks = { musicians: '', excerpt: '', events: '', navEvents: '' };
+const blocks = { musicians: '', excerpt: '', events: '', navEvents: '', announce: '' };
 
 // One player. `indent` is the leading space of its first line.
 const playerTag = (r, indent, event) => `${indent}<div class="sample" data-sample data-src="${esc(r.src)}" data-title="${esc(r.title)}"${r.credit ? ` data-credit="${esc(r.credit)}"` : ''}${event ? ` data-event="${event}"` : ''} hidden>
@@ -361,6 +361,12 @@ if (events.length) {
   const past = events.filter((e) => e.date < today).sort((a, b) => b.date.localeCompare(a.date));
   const hide = (yes) => (yes ? ' hidden' : '');
   blocks.navEvents = '<li class="nav__extra"><a href="#events">Events</a></li>';
+  // The bar above the header. One link per upcoming event; only the first
+  // still to come is shown (styles.css), and the page hides those that have passed.
+  blocks.announce = upcoming.map((e) => {
+    const details = [fmt({ weekday: 'long', month: 'long', day: 'numeric' }).format(e.day), e.time, e.venue || e.location].filter(Boolean);
+    return `<a class="announce" href="#events" data-announce data-date="${e.date}"><span class="announce__label">Next gathering</span> <span class="announce__details">${details.map(esc).join(' · ')}</span></a>`;
+  }).join('\n  ');
   blocks.events = `<!-- Events -->
     <section id="events" class="section events" aria-labelledby="events-title" data-events>
       <div class="events__inner">

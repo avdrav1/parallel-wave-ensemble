@@ -64,6 +64,7 @@ safely('events', () => {
   if (!section) return;
   const now = new Date();
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  for (const bar of document.querySelectorAll('[data-announce]')) bar.hidden = bar.dataset.date < today;
   const all = [...section.querySelectorAll('.event')];
   const upcoming = all.filter((e) => e.dataset.date >= today).sort((a, b) => a.dataset.date.localeCompare(b.dataset.date));
   const past = all.filter((e) => e.dataset.date < today).sort((a, b) => b.dataset.date.localeCompare(a.dataset.date));
