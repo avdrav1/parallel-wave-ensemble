@@ -469,6 +469,18 @@ input[type="range"] {
 .events__inner { max-width: 58rem; margin: 0 auto; }
 .events__group + .events__group { margin-top: clamp(3rem, 7vw, 5rem); }
 .events__label { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.35rem; margin: 0 0 .6rem; }
+/* Upcoming is the one dark surface on the page, so the next date is what the eye lands on. */
+.events__group[data-events-upcoming] {
+  --muted: #C5CBCB;           /* 9:1 on charcoal */
+  --line: rgb(245 242 235 / .24);
+  --focus: #B4D0DC;
+  background: var(--charcoal); color: var(--ivory);
+  border-radius: 18px; margin-top: 1.6rem;
+  padding: clamp(1.5rem, 4vw, 2.6rem) clamp(1.2rem, 4vw, 2.8rem) clamp(.6rem, 2vw, 1.2rem);
+}
+.events__group[data-events-upcoming] .events__empty { padding-bottom: 1.2rem; }
+.events__group[data-events-upcoming] ::selection { background: var(--ivory); color: var(--charcoal); }
+.events__group[data-events-upcoming] .player { --muted: #555E5E; --focus: #3F5D6B; color: var(--charcoal); }
 .events__list { list-style: none; margin: 0; padding: 0; }
 .events__empty { font-size: 1.12rem; margin: 0; padding-top: 1.2rem; border-top: 1px solid var(--line); }
 .event { display: grid; gap: .5rem; padding: 1.6rem 0; border-top: 1px solid var(--line); }
