@@ -452,7 +452,7 @@ function render(template) {
   blocks.structuredData = `<script type="application/ld+json">\n${json}\n  </script>`;
 }
 
-for (const page of ['index.html', 'privacy.html', '404.html']) {
+for (const page of ['index.html', 'privacy.html', '404.html', 'subscribed.html', 'confirmed.html']) {
   const html = render(page);
   if (/\{\{/.test(html)) throw new Error(`${page}: a placeholder was left unfilled`);
   writeFileSync(join(DIST, page), html);

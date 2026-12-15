@@ -79,6 +79,8 @@ Booking and newsletter submissions stay separate. Sending an inquiry never subsc
 
 `tools/build.mjs` writes what search engines read, using `SITE_URL` near the top of the script: a canonical link on each page, `robots.txt`, `sitemap.xml`, and structured data on the home page describing the band and each upcoming event that has a venue or town. Musicians and events still holding placeholder text are left out of the structured data. `templates/404.html` is the page shown for an address that doesn't exist.
 
+`templates/subscribed.html` and `templates/confirmed.html` are where Buttondown sends people during a mailing-list signup (Buttondown → Settings → Subscribing: after subscribing → `/subscribed.html`, after confirming → `/confirmed.html`). Neither is in the sitemap.
+
 If the domain changes, change `SITE_URL`.
 
 ## Adding recordings
